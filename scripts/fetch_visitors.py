@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from google.analytics.data_v1beta import BetaAnalyticsDataClient
 from google.analytics.data_v1beta.types import (
     DateRange,
+    Dimension,
     Metric,
     RunReportRequest,
 )
@@ -43,14 +44,29 @@ def get_visitors(start_date, end_date):
         return int(response.rows[0].metric_values[0].value)
 
     return 0
+def get_total_visitors():
+    request = RunReportRequest(
+        property=f"properties/{property_id}",
+        dimensions=[Dimension(name="date")],
+        metrics=[Metric(name="totalUsers")],
+        date_ranges=[
+            DateRange(
+                start_date="2020-01-01",
+                end_date="today",
+            )
+        ],
+        limit=100000,
+    )
 
+    response = client.run_report(request)
 
-# 오늘 방문자 수
+    return sum(
+        int(row.metric_values[0].value)
+        for row in response.rows
+    )
+
 today = get_visitors("today", "today")
-
-# 전체 방문자 수
-total = get_visitors("2020-01-01", "today")
-
+total = get_total_visitors()
 
 # JSON 데이터 생성
 data = {
