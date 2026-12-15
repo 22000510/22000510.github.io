@@ -6,7 +6,7 @@ theme: jekyll-theme-chirpy
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: en
+lang: ko-KR
 
 # Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
 timezone: Asia/Seoul
@@ -15,10 +15,12 @@ timezone: Asia/Seoul
 
 title: Coding Dongeun # the main title
 
-tagline: Coding Dongeun.. 줄여서 dingdong.. # it will display as the sub-title
+tagline: 백엔드 개발과 알고리즘, 개발 성장 기록 # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
-  공부 목적으로 작성합니다. 
+  Java, Spring Boot, 백엔드 개발, 데이터베이스,
+  네트워크, C++ 알고리즘을 공부하며 정리하는 기술 블로그입니다.
+  개인 프로젝트 개발 과정과 트러블슈팅 경험을 기록합니다.
 
 # Fill in the protocol & hostname for your site.
 # e.g. 'https://username.github.io', note that it does not end with a '/'.
