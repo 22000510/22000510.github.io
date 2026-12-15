@@ -1,0 +1,77 @@
+<style>
+  .visitor-counter {
+    width: 100%;
+    padding: 16px 24px;
+    margin-bottom: 12px;
+    color: var(--sidebar-muted-color);
+    text-align: center;
+  }
+
+  .visitor-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .visitor-stats {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .visitor-label {
+    font-size: 0.7rem;
+    opacity: 0.8;
+  }
+
+  .visitor-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  #visitor-today {
+    color: #4895d9;
+  }
+</style>
+
+<div class="visitor-counter">
+  <div class="visitor-title">
+    <i class="fas fa-users"></i> VISITORS
+  </div>
+
+  <div class="visitor-stats">
+    <div>
+      <div class="visitor-label">TODAY</div>
+      <div class="visitor-number" id="visitor-today">-</div>
+    </div>
+
+    <div>
+      <div class="visitor-label">TOTAL</div>
+      <div class="visitor-number" id="visitor-total">-</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  fetch('{{ "/assets/data/visitors.json" | relative_url }}', {
+    cache: 'no-store'
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to load visitor data');
+      }
+
+      return response.json();
+    })
+    .then(data => {
+      document.getElementById('visitor-today').textContent =
+        data.today.toLocaleString();
+
+      document.getElementById('visitor-total').textContent =
+        data.total.toLocaleString();
+    })
+    .catch(error => {
+      console.error('Visitor counter:', error);
+    });
+</script>
