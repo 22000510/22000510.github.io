@@ -68,24 +68,40 @@ def get_total_visitors():
 today = get_visitors("today", "today")
 total = get_total_visitors()
 
-# JSON 데이터 생성
-data = {
-    "today": today,
-    "total": total,
-    "updated_at": datetime.now(
-        ZoneInfo("Asia/Seoul")
-    ).isoformat(),
-}
-
-
-# JSON 파일 저장
+# JSON 파일 경로
 path = Path("assets/data/visitors.json")
 path.parent.mkdir(parents=True, exist_ok=True)
 
-path.write_text(
-    json.dumps(data, indent=2),
-    encoding="utf-8",
-)
+# 기존 방문자 데이터 불러오기
+old_data = {}
 
-print("Visitor data updated successfully.")
-print(data)
+if path.exists():
+    old_data = json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+# 방문자 수 변경 여부 확인
+if (
+    old_data.get("today") == today
+    and old_data.get("total") == total
+):
+    print("No changes in visitor count.")
+
+else:
+    # 새로운 방문자 데이터 생성
+    data = {
+        "today": today,
+        "total": total,
+        "updated_at": datetime.now(
+            ZoneInfo("Asia/Seoul")
+        ).isoformat(),
+    }
+
+    # JSON 파일 업데이트
+    path.write_text(
+        json.dumps(data, indent=2),
+        encoding="utf-8",
+    )
+
+    print("Visitor data updated successfully.")
+    print(data)
